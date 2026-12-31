@@ -2208,7 +2208,9 @@ def main():
     moon_details = get_moon_phase_details(selected_date, df)
     lunar_turning_points = build_lunar_turning_points(selected_date)
 
-    astro_tab, moon_tab = st.tabs(["Astro Dashboard", "Moon Phase"])
+    astro_tab, moon_tab, pine_tab = st.tabs(
+        ["Astro Dashboard", "Moon Phase", "TradingView Script"]
+    )
     render_moon_phase_tab(moon_tab, selected_date, moon_details, lunar_turning_points)
 
     astro_tab.subheader("1. 2 Highest Degree Planets")
@@ -2383,9 +2385,18 @@ def main():
                         mime="text/csv",
                     )
 
-    with astro_tab.expander("TradingView Pine Script"):
-        st.caption("Copy this Astro Levels indicator into TradingView. It uses the selected date's Deg. Absolute values and top-planet alert timings.")
-        st.code(build_pine_script(df, result_df, change_df), language="pine")
+    pine_script = build_pine_script(df, result_df, change_df)
+    pine_tab.subheader("TradingView Pine Script")
+    pine_tab.caption(
+        "Copy this Astro Levels indicator into TradingView. It uses the selected date's Deg. Absolute values and top-planet alert timings."
+    )
+    pine_tab.code(pine_script, language="pine")
+    pine_tab.download_button(
+        "Download Pine Script",
+        data=pine_script,
+        file_name="astro_levels.pine",
+        mime="text/plain",
+    )
 
 
 
